@@ -1,0 +1,25 @@
+{
+  "name": "storefront",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "client": "cd apps/web && bun run dev",
+    "server": "cd apps/api && bun run dev",
+    "dev": "concurrently \"bun run client\" \"bun run server\"",
+    "build": "bun --filter '*' build"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "concurrently": "^10.1.0"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+"overrides": {
+    "drizzle-orm": "$drizzle-orm"
+  }
+}
