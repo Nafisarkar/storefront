@@ -1,12 +1,13 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import Sidebar from '../components/Sidebar'
-import { authClient } from '../lib/auth-client'
+import { getAuthSession } from '../lib/auth-client'
+import Topbar from '../components/Topbar'
 
 export const Route = createFileRoute('/dashboard')({
   beforeLoad: async () => {
-    const { data: session } = await authClient.getSession();
-    if (!session) {
-      throw redirect({ to: "/" })
+    const auth = await getAuthSession()
+    if (!auth?.session) {
+      throw redirect({ to: '/' })
     }
   },
   component: RouteComponent,
@@ -15,7 +16,8 @@ export const Route = createFileRoute('/dashboard')({
 function RouteComponent() {
   return <div className="h-screen flex overflow-hidden">
     <Sidebar />
-    <main className="flex-1 overflow-y-auto p-6">
+    <main className="flex-1 overflow-y-auto">
+      <Topbar />
       <Outlet />
     </main>
   </div>

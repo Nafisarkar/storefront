@@ -8,7 +8,7 @@ type SidebarElementProps = {
 }
 
 function Sidebarelement({ children, className = '', path, ...props }: SidebarElementProps) {
-    const baseStyles = 'block px-4 py-2 border-b border-gray-800 hover:bg-gray-100 hover:text-black cursor-pointer'
+    const baseStyles = 'block px-6 py-3 border-b border-neutral-800 hover:bg-gray-100 hover:text-black cursor-pointer'
     return (
         <Link
             to={path}

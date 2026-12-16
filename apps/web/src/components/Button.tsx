@@ -15,7 +15,7 @@ function Button({
         'border px-4 py-2 text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer'
 
     const variants = {
-        default: 'border-neutral-700 bg-transparent text-white hover:bg-neutral-800',
+        default: 'border-neutral-800 bg-transparent text-white hover:bg-neutral-800',
         primary: 'border-white bg-white text-neutral-900 hover:bg-neutral-200',
     }
     return (

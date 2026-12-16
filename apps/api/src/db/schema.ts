@@ -7,7 +7,7 @@ export const storesTable = pgTable("stores", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
   name: varchar({ length: 255 }).notNull(),
   slug: varchar({ length: 255 }).notNull(),
-  ownerId: text("owner_id").notNull().references(()=>user.id, { onDelete:"cascade"}),
+  ownerId: text("owner_id").notNull().references(() => user.id, { onDelete: "cascade" }),
 });
 
 

@@ -1,13 +1,13 @@
 import { createFileRoute, Navigate, redirect, useRouter } from '@tanstack/react-router'
-import { authClient, signIn, signOut, signUp, useSession } from '../lib/auth-client'
+import { getAuthSession, signIn, signUp, useSession } from '../lib/auth-client'
 import React, { useState } from 'react'
 import Button from '../components/Button'
 
 export const Route = createFileRoute('/')({
     beforeLoad: async () => {
-        const { data: session } = await authClient.getSession();
-        if (!session) {
-            throw redirect({ to: "/dashboard" })
+        const auth = await getAuthSession()
+        if (auth?.session) {
+            throw redirect({ to: '/dashboard' })
         }
     },
     component: RouteComponent,
@@ -61,10 +61,6 @@ function RouteComponent() {
 
     if (isPending) {
         return <div className="h-screen flex items-center justify-center">Loading...</div>
-    }
-
-    if (session) {
-        return <Navigate to='/dashboard' replace />
     }
 
     if (!session) {

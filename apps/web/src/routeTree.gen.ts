@@ -13,7 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
-import { Route as DashboardShopsRouteImport } from './routes/dashboard/shops'
+import { Route as DashboardStoresRouteImport } from './routes/dashboard/stores'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,9 +35,9 @@ const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardShopsRoute = DashboardShopsRouteImport.update({
-  id: '/shops',
-  path: '/shops',
+const DashboardStoresRoute = DashboardStoresRouteImport.update({
+  id: '/stores',
+  path: '/stores',
   getParentRoute: () => DashboardRoute,
 } as any)
 
@@ -45,13 +45,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/shops': typeof DashboardShopsRoute
+  '/dashboard/stores': typeof DashboardStoresRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/shops': typeof DashboardShopsRoute
+  '/dashboard/stores': typeof DashboardStoresRoute
   '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
@@ -59,7 +59,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRouteWithChildren
   '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/shops': typeof DashboardShopsRoute
+  '/dashboard/stores': typeof DashboardStoresRoute
   '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
@@ -68,16 +68,16 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/dashboard/settings'
-    | '/dashboard/shops'
+    | '/dashboard/stores'
     | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard/settings' | '/dashboard/shops' | '/dashboard'
+  to: '/' | '/dashboard/settings' | '/dashboard/stores' | '/dashboard'
   id:
     | '__root__'
     | '/'
     | '/dashboard'
     | '/dashboard/settings'
-    | '/dashboard/shops'
+    | '/dashboard/stores'
     | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
@@ -116,11 +116,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardSettingsRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/shops': {
-      id: '/dashboard/shops'
-      path: '/shops'
-      fullPath: '/dashboard/shops'
-      preLoaderRoute: typeof DashboardShopsRouteImport
+    '/dashboard/stores': {
+      id: '/dashboard/stores'
+      path: '/stores'
+      fullPath: '/dashboard/stores'
+      preLoaderRoute: typeof DashboardStoresRouteImport
       parentRoute: typeof DashboardRoute
     }
   }
@@ -128,13 +128,13 @@ declare module '@tanstack/react-router' {
 
 interface DashboardRouteChildren {
   DashboardSettingsRoute: typeof DashboardSettingsRoute
-  DashboardShopsRoute: typeof DashboardShopsRoute
+  DashboardStoresRoute: typeof DashboardStoresRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardSettingsRoute: DashboardSettingsRoute,
-  DashboardShopsRoute: DashboardShopsRoute,
+  DashboardStoresRoute: DashboardStoresRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
 

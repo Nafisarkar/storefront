@@ -5,5 +5,10 @@ export const Route = createFileRoute('/dashboard/')({
 })
 
 function RouteComponent() {
-    return <div>Hello "/dashboard/"!</div>
+    return <div>
+
+        <div>
+
+        </div>
+    </div>
 }
