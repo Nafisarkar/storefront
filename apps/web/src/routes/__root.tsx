@@ -6,7 +6,7 @@ const RootLayout = () => (
         <div className="h-screen flex flex-col">
             <Outlet />
         </div>
-        <TanStackRouterDevtools />
+        <TanStackRouterDevtools position='bottom-right' />
     </>
 )
 
