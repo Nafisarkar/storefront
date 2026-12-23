@@ -1,7 +1,6 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
 import Sidebar from '../components/Sidebar'
 import { getAuthSession } from '../lib/auth-client'
-import Topbar from '../components/Topbar'
 
 export const Route = createFileRoute('/dashboard')({
   beforeLoad: async () => {
@@ -14,11 +13,12 @@ export const Route = createFileRoute('/dashboard')({
 })
 
 function RouteComponent() {
-  return <div className="h-screen flex overflow-hidden">
-    <Sidebar />
-    <main className="flex-1 overflow-y-auto">
-      <Topbar />
-      <Outlet />
-    </main>
-  </div>
+  return (
+    <div className="flex h-screen flex-col overflow-hidden md:flex-row">
+      <Sidebar />
+      <main className="min-w-0 flex-1 overflow-y-auto">
+        <Outlet />
+      </main>
+    </div>
+  )
 }

@@ -8,4 +8,8 @@ export default defineConfig({
     target: 'react',
     autoCodeSplitting: true,
   }), tailwindcss(), react()],
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
 })

@@ -10,20 +10,40 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as SlugIndexRouteImport } from './routes/$slug.index'
+import { Route as SlugCartRouteImport } from './routes/$slug.cart'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
-import { Route as DashboardStoresRouteImport } from './routes/dashboard/stores'
+import { Route as SlugProductsProductIdRouteImport } from './routes/$slug.products.$productId'
+import { Route as DashboardStoresIndexRouteImport } from './routes/dashboard/stores.index'
+import { Route as DashboardStoresStoreIdRouteImport } from './routes/dashboard/stores.$storeId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SlugIndexRoute = SlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SlugRoute,
+} as any)
+const SlugCartRoute = SlugCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => SlugRoute,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
   id: '/',
@@ -35,54 +55,97 @@ const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardStoresRoute = DashboardStoresRouteImport.update({
-  id: '/stores',
-  path: '/stores',
+const SlugProductsProductIdRoute = SlugProductsProductIdRouteImport.update({
+  id: '/products/$productId',
+  path: '/products/$productId',
+  getParentRoute: () => SlugRoute,
+} as any)
+const DashboardStoresIndexRoute = DashboardStoresIndexRouteImport.update({
+  id: '/stores/',
+  path: '/stores/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardStoresStoreIdRoute = DashboardStoresStoreIdRouteImport.update({
+  id: '/stores/$storeId',
+  path: '/stores/$storeId',
   getParentRoute: () => DashboardRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRouteWithChildren
   '/dashboard': typeof DashboardRouteWithChildren
+  '/$slug/cart': typeof SlugCartRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/stores': typeof DashboardStoresRoute
+  '/$slug/': typeof SlugIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/$slug/products/$productId': typeof SlugProductsProductIdRoute
+  '/dashboard/stores/$storeId': typeof DashboardStoresStoreIdRoute
+  '/dashboard/stores/': typeof DashboardStoresIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$slug/cart': typeof SlugCartRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/stores': typeof DashboardStoresRoute
+  '/$slug': typeof SlugIndexRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/$slug/products/$productId': typeof SlugProductsProductIdRoute
+  '/dashboard/stores/$storeId': typeof DashboardStoresStoreIdRoute
+  '/dashboard/stores': typeof DashboardStoresIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRouteWithChildren
   '/dashboard': typeof DashboardRouteWithChildren
+  '/$slug/cart': typeof SlugCartRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/stores': typeof DashboardStoresRoute
+  '/$slug/': typeof SlugIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/$slug/products/$productId': typeof SlugProductsProductIdRoute
+  '/dashboard/stores/$storeId': typeof DashboardStoresStoreIdRoute
+  '/dashboard/stores/': typeof DashboardStoresIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$slug'
     | '/dashboard'
+    | '/$slug/cart'
     | '/dashboard/settings'
-    | '/dashboard/stores'
+    | '/$slug/'
     | '/dashboard/'
+    | '/$slug/products/$productId'
+    | '/dashboard/stores/$storeId'
+    | '/dashboard/stores/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard/settings' | '/dashboard/stores' | '/dashboard'
+  to:
+    | '/'
+    | '/$slug/cart'
+    | '/dashboard/settings'
+    | '/$slug'
+    | '/dashboard'
+    | '/$slug/products/$productId'
+    | '/dashboard/stores/$storeId'
+    | '/dashboard/stores'
   id:
     | '__root__'
     | '/'
+    | '/$slug'
     | '/dashboard'
+    | '/$slug/cart'
     | '/dashboard/settings'
-    | '/dashboard/stores'
+    | '/$slug/'
     | '/dashboard/'
+    | '/$slug/products/$productId'
+    | '/dashboard/stores/$storeId'
+    | '/dashboard/stores/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SlugRoute: typeof SlugRouteWithChildren
   DashboardRoute: typeof DashboardRouteWithChildren
 }
 
@@ -95,12 +158,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$slug/': {
+      id: '/$slug/'
+      path: '/'
+      fullPath: '/$slug/'
+      preLoaderRoute: typeof SlugIndexRouteImport
+      parentRoute: typeof SlugRoute
+    }
+    '/$slug/cart': {
+      id: '/$slug/cart'
+      path: '/cart'
+      fullPath: '/$slug/cart'
+      preLoaderRoute: typeof SlugCartRouteImport
+      parentRoute: typeof SlugRoute
     }
     '/dashboard/': {
       id: '/dashboard/'
@@ -116,26 +200,56 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardSettingsRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/dashboard/stores': {
-      id: '/dashboard/stores'
+    '/$slug/products/$productId': {
+      id: '/$slug/products/$productId'
+      path: '/products/$productId'
+      fullPath: '/$slug/products/$productId'
+      preLoaderRoute: typeof SlugProductsProductIdRouteImport
+      parentRoute: typeof SlugRoute
+    }
+    '/dashboard/stores/': {
+      id: '/dashboard/stores/'
       path: '/stores'
-      fullPath: '/dashboard/stores'
-      preLoaderRoute: typeof DashboardStoresRouteImport
+      fullPath: '/dashboard/stores/'
+      preLoaderRoute: typeof DashboardStoresIndexRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/stores/$storeId': {
+      id: '/dashboard/stores/$storeId'
+      path: '/stores/$storeId'
+      fullPath: '/dashboard/stores/$storeId'
+      preLoaderRoute: typeof DashboardStoresStoreIdRouteImport
       parentRoute: typeof DashboardRoute
     }
   }
 }
 
+interface SlugRouteChildren {
+  SlugCartRoute: typeof SlugCartRoute
+  SlugIndexRoute: typeof SlugIndexRoute
+  SlugProductsProductIdRoute: typeof SlugProductsProductIdRoute
+}
+
+const SlugRouteChildren: SlugRouteChildren = {
+  SlugCartRoute: SlugCartRoute,
+  SlugIndexRoute: SlugIndexRoute,
+  SlugProductsProductIdRoute: SlugProductsProductIdRoute,
+}
+
+const SlugRouteWithChildren = SlugRoute._addFileChildren(SlugRouteChildren)
+
 interface DashboardRouteChildren {
   DashboardSettingsRoute: typeof DashboardSettingsRoute
-  DashboardStoresRoute: typeof DashboardStoresRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardStoresStoreIdRoute: typeof DashboardStoresStoreIdRoute
+  DashboardStoresIndexRoute: typeof DashboardStoresIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardSettingsRoute: DashboardSettingsRoute,
-  DashboardStoresRoute: DashboardStoresRoute,
   DashboardIndexRoute: DashboardIndexRoute,
+  DashboardStoresStoreIdRoute: DashboardStoresStoreIdRoute,
+  DashboardStoresIndexRoute: DashboardStoresIndexRoute,
 }
 
 const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
@@ -144,6 +258,7 @@ const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SlugRoute: SlugRouteWithChildren,
   DashboardRoute: DashboardRouteWithChildren,
 }
 export const routeTree = rootRouteImport

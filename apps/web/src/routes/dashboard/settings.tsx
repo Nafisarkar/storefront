@@ -21,54 +21,44 @@ function RouteComponent() {
   }
 
   return (
-    <div className="flex flex-col items-center min-h-full">
-      <div className=" w-full flex-1">
-        {/* Account Section */}
-        <section className="px-6 py-5 border-b border-neutral-800">
-          <h2 className="text-xs uppercase tracking-wider text-neutral-400 mb-4">
-            Account
-          </h2>
+    <div className="mx-auto w-full max-w-6xl space-y-10 px-6 py-10">
+      <header>
+        <h1 className="text-xl font-medium tracking-tight text-neutral-100">Settings</h1>
+        <p className="mt-1 text-xs text-neutral-500">Your account and session.</p>
+      </header>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 border border-neutral-800 divide-y sm:divide-y-0 sm:divide-x divide-neutral-800">
-            <div className="p-4">
-              <div className="text-xs text-neutral-400">Name</div>
-              <div className="mt-1 text-sm text-white">
-                {session?.user.name ?? '—'}
-              </div>
-            </div>
+      <section className="space-y-4">
+        <h2 className="text-xs uppercase tracking-wider text-neutral-500">Account</h2>
+        <dl className="divide-y divide-neutral-800 rounded border border-neutral-800 sm:grid sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <div className="p-4">
+            <dt className="text-xs text-neutral-500">Name</dt>
+            <dd className="mt-1 truncate text-sm text-neutral-100">
+              {session?.user.name ?? '—'}
+            </dd>
+          </div>
+          <div className="p-4">
+            <dt className="text-xs text-neutral-500">Email</dt>
+            <dd className="mt-1 truncate text-sm text-neutral-100">
+              {session?.user.email ?? '—'}
+            </dd>
+          </div>
+        </dl>
+      </section>
 
-            <div className="p-4">
-              <div className="text-xs text-neutral-400">Email</div>
-              <div className="mt-1 text-sm text-white">
-                {session?.user.email ?? '—'}
-              </div>
+      <section className="space-y-4">
+        <h2 className="text-xs uppercase tracking-wider text-neutral-500">Session</h2>
+        <div className="flex items-center justify-between gap-4 rounded border border-neutral-800 px-4 py-3.5">
+          <div>
+            <div className="text-sm text-neutral-100">Sign out</div>
+            <div className="mt-0.5 text-xs text-neutral-500">
+              End your session on this browser.
             </div>
           </div>
-        </section>
-
-        {/* Session / Danger Zone Section */}
-        <section className="px-6 py-5">
-          <h2 className="text-xs uppercase tracking-wider text-neutral-400 mb-4">
-            Session
-          </h2>
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-neutral-800 p-4">
-            <div>
-              <div className="text-sm text-white">Sign out of your account</div>
-              <div className="text-xs text-neutral-400 mt-0.5">
-                Ends your current session on this browser.
-              </div>
-            </div>
-
-            <Button
-              className="border-red-500/40 text-red-400 hover:bg-red-500 hover:text-black hover:border-red-500 shrink-0"
-              onClick={handleSignOut}
-            >
-              Logout
-            </Button>
-          </div>
-        </section>
-      </div>
+          <Button variant="danger" className="shrink-0" onClick={handleSignOut}>
+            Log out
+          </Button>
+        </div>
+      </section>
     </div>
   )
 }
